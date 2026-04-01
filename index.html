@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>System Alert</title>
+  <style>
+    body {
+      background: black;
+      color: lime;
+      font-family: monospace;
+      text-align: center;
+      padding-top: 100px;
+      overflow: hidden;
+    }
+
+    #bar {
+      width: 0%;
+      height: 20px;
+      background: lime;
+      margin-top: 20px;
+    }
+
+    #container {
+      width: 80%;
+      margin: auto;
+      border: 1px solid lime;
+    }
+
+    .funny {
+      font-size: 40px;
+      color: yellow;
+      animation: shake 0.5s infinite;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(2px, 2px); }
+      25% { transform: translate(-2px, 2px); }
+      50% { transform: translate(2px, -2px); }
+      75% { transform: translate(-2px, -2px); }
+      100% { transform: translate(2px, 2px); }
+    }
+  </style>
+</head>
+<body>
+
+<h1>⚠️ SYSTEM BREACH DETECTED ⚠️</h1>
+<p>Accessing your files...</p>
+
+<div id="container">
+  <div id="bar"></div>
+</div>
+
+<p id="status">Initializing...</p>
+
+<!-- Sound -->
+<audio id="prankSound">
+  <source src="https://www.soundjay.com/human/sounds/scream-01.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  let width = 0;
+  let bar = document.getElementById("bar");
+  let status = document.getElementById("status");
+  let sound = document.getElementById("prankSound");
+
+  let interval = setInterval(() => {
+    if (width >= 100) {
+      clearInterval(interval);
+
+      // Play sound
+      sound.play();
+
+      // Show prank message
+      document.body.innerHTML = `
+        <h1 class="funny">😂 HAPPY APRIL FOOLS DAY 😂</h1>
+        <p class="funny">FAAAAH!!! Got you bro 😜</p>
+      `;
+    } else {
+      width++;
+      bar.style.width = width + "%";
+      status.innerText = "Downloading data... " + width + "%";
+    }
+  }, 40);
+</script>
+
+</body>
+</html>
